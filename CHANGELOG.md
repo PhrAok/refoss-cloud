@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 - 2026-12-20
+
+- Add one switch per channel on multi-outlet devices (e.g. MSS425F): "Main", "Outlet 1" to "Outlet 4", "USB". The main switch keeps its unique ID; single-outlet plugs are unchanged.
+- Handle ToggleX pushes sent as a single object (MSS425F), which were previously ignored.
+
 ## 1.0.11
 
 - Improve the German translation of the daily energy sensor label.
