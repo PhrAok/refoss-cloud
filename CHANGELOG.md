@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 - 2026-12-20
+
+- Outlet and USB switches use the name set in the Refoss app, falling back to "Outlet N" or "USB" when the name is empty. Renames in the app are picked up at the next device discovery.
+
 ## 1.1.0 - 2026-12-20
 
 - Add one switch per channel on multi-outlet devices (e.g. MSS425F): "Main", "Outlet 1" to "Outlet 4", "USB". The main switch keeps its unique ID; single-outlet plugs are unchanged.

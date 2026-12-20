@@ -13,7 +13,7 @@ sys.path.insert(
     0, str(Path(__file__).resolve().parent.parent / "custom_components" / "refoss_cloud")
 )
 
-from channels import apply_togglex, device_channels, togglex_payload  # noqa: E402
+from channels import apply_togglex, channel_name, device_channels, togglex_payload  # noqa: E402
 
 # Fiche cloud (devList) d'une MSS425F : canal 0 vide, 4 prises, 1 USB.
 MSS425F_DEVICE = {
@@ -63,6 +63,25 @@ def test_canaux_prise_simple_un_seul_canal():
 
 def test_canaux_champ_invalide():
     assert device_channels({"channels": None}) == [0]
+
+
+# Nom donné au canal dans l'appli
+
+
+def test_nom_prise_depuis_appli():
+    assert channel_name(MSS425F_DEVICE, 2) == "Prise B"
+    assert channel_name(MSS425F_DEVICE, 5) == "USB"
+
+
+def test_nom_general_absent():
+    assert channel_name(MSS425F_DEVICE, 0) is None
+
+
+def test_nom_vide_ou_canal_inconnu():
+    device = {"channels": [{}, {"type": "Switch", "devName": "  "}]}
+    assert channel_name(device, 1) is None
+    assert channel_name(device, 7) is None
+    assert channel_name({"deviceType": "mss310"}, 0) is None
 
 
 # Construction de la charge utile on/off

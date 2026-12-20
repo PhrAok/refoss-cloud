@@ -16,6 +16,18 @@ def device_channels(device):
     return list(range(len(channels)))
 
 
+def channel_name(device, channel):
+    """Nom donné au canal dans l'appli Refoss (devName), ou None s'il est vide."""
+    channels = device.get("channels")
+
+    if not isinstance(channels, list) or not 0 <= channel < len(channels):
+        return None
+
+    info = channels[channel]
+    name = str(info.get("devName") or "").strip() if isinstance(info, dict) else ""
+    return name or None
+
+
 def togglex_payload(channel, onoff):
     """Charge utile d'un SET Appliance.Control.ToggleX."""
     return {
