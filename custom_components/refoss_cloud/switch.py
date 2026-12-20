@@ -3,7 +3,7 @@ from __future__ import annotations
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
-from .channels import device_channels
+from .channels import channel_name, device_channels
 from .const import DOMAIN
 from .entity import RefossEntity
 
@@ -64,6 +64,17 @@ class RefossSwitch(RefossEntity, SwitchEntity):
         else:
             self._attr_translation_key = "outlet"
             self._attr_translation_placeholders = {"channel": str(channel)}
+
+    @property
+    def name(self):
+        # Name set in the Refoss app, read again on each cloud device list refresh.
+        if self.channel:
+            app_name = channel_name(self.device, self.channel)
+
+            if app_name:
+                return app_name
+
+        return super().name
 
     @property
     def is_on(self):

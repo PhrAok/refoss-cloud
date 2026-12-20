@@ -13,7 +13,7 @@ sys.path.insert(
     0, str(Path(__file__).resolve().parent.parent / "custom_components" / "refoss_cloud")
 )
 
-from channels import apply_togglex, device_channels, togglex_payload  # noqa: E402
+from channels import apply_togglex, channel_name, device_channels, togglex_payload  # noqa: E402
 
 # Cloud record (devList) of an MSS425F: empty channel 0, 4 outlets, 1 USB.
 MSS425F_DEVICE = {
@@ -63,6 +63,25 @@ def test_channels_single_outlet_one_channel():
 
 def test_channels_invalid_field():
     assert device_channels({"channels": None}) == [0]
+
+
+# Channel name set in the app
+
+
+def test_name_from_app():
+    assert channel_name(MSS425F_DEVICE, 2) == "Outlet B"
+    assert channel_name(MSS425F_DEVICE, 5) == "USB"
+
+
+def test_name_main_missing():
+    assert channel_name(MSS425F_DEVICE, 0) is None
+
+
+def test_name_empty_or_unknown_channel():
+    device = {"channels": [{}, {"type": "Switch", "devName": "  "}]}
+    assert channel_name(device, 1) is None
+    assert channel_name(device, 7) is None
+    assert channel_name({"deviceType": "mss310"}, 0) is None
 
 
 # On/off payload
