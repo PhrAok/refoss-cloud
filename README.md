@@ -34,7 +34,7 @@ The default names follow the Home Assistant language (English, French or German)
 
 The MSS425F does not report power or energy through this integration: its power, voltage, current and energy sensors stay unavailable.
 
-Other multi-outlet models should get one switch per outlet too, because the outlet list comes from the Refoss cloud. For example, the MSS620 is listed with 2 outlets, but it has not been tested. Reports are welcome in the [issues of this fork](https://github.com/stephane-pollina/refoss-cloud/issues).
+Other multi-outlet models should get one switch per outlet too, because the outlet list comes from the Refoss cloud. For example, the MSS620 is listed with 2 outlets, but it has not been tested. Reports are welcome in the [issues of this fork](https://github.com/PhrAok/refoss-cloud/issues).
 
 ## Features from the original project
 
@@ -54,7 +54,7 @@ Control goes through the Refoss cloud, not the local network. One Home Assistant
 ## Installation with HACS
 
 1. Open HACS in Home Assistant.
-2. Add `https://github.com/stephane-pollina/refoss-cloud` as a custom repository.
+2. Add `https://github.com/PhrAok/refoss-cloud` as a custom repository.
 3. Select category **Integration**.
 4. Install **Refoss Cloud**.
 5. Restart Home Assistant completely.
@@ -119,7 +119,7 @@ See `CHANGELOG.md` for release notes.
 
 ## Support / bug reports
 
-For anything about power strips or outlet names, open an [issue on this fork](https://github.com/stephane-pollina/refoss-cloud/issues). Please include:
+For anything about power strips or outlet names, open an [issue on this fork](https://github.com/PhrAok/refoss-cloud/issues). Please include:
 
 - Home Assistant version
 - Refoss device model
@@ -130,4 +130,4 @@ Do **not** post your Refoss email address, password, token, key, user ID, or dev
 
 ## Credits and license
 
-Original integration by [flo1990m](https://github.com/flo1990m/refoss-cloud). Multi-outlet support by [stephane-pollina](https://github.com/stephane-pollina), written with Claude Code. Distributed under the MIT license, see `LICENSE`.
+Original integration by [flo1990m](https://github.com/flo1990m/refoss-cloud). Multi-outlet support by [PhrAok](https://github.com/PhrAok), written with Claude Code. Distributed under the MIT license, see `LICENSE`.
