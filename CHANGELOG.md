@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 - 2026-12-28
+
+- Point the documentation and issue links shown in Home Assistant to this fork.
+- Rewrite the README around what this fork adds.
+
 ## 1.2.0 - 2026-12-20
 
 - Outlet and USB switches use the name set in the Refoss app, falling back to "Outlet N" or "USB" when the name is empty. Renames in the app are picked up at the next device discovery.

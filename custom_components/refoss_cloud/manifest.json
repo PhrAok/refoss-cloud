@@ -5,11 +5,11 @@
     "@flo1990m"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/flo1990m/refoss-cloud",
+  "documentation": "https://github.com/PhrAok/refoss-cloud",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/flo1990m/refoss-cloud/issues",
+  "issue_tracker": "https://github.com/PhrAok/refoss-cloud/issues",
   "requirements": [
     "paho-mqtt>=2.1.0"
   ],
-  "version": "1.2.0"
+  "version": "1.2.1"
 }

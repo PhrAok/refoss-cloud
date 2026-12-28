@@ -8,7 +8,7 @@ The integration itself (login, cloud connection, sensors) is the work of [flo199
 
 ## What this fork adds
 
-| | Original 1.0.11 | This fork 1.2.0 |
+| | Original 1.0.11 | This fork (since 1.2.0) |
 |---|---|---|
 | Switches on an MSS425F | 1 (main switch only) | 6 (main, 4 outlets, USB) |
 | Outlet names | None | Names set in the Refoss app |
